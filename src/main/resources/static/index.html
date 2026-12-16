@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job scheduler</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='3' width='12' height='10' rx='2' fill='%230f5c57'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Job scheduler</h1>
+  <p id="connection" role="status"></p>
+</header>
+
+<section aria-labelledby="copies-title">
+  <h2 id="copies-title">Running copies</h2>
+  <p class="hint">Each box is a thread. Stop a copy, and its jobs move to the others once its lease runs out.</p>
+  <div id="copies"></div>
+</section>
+
+<section class="create" aria-labelledby="create-title">
+  <h2 id="create-title">Add demo jobs</h2>
+  <div class="buttons">
+    <button type="button" data-demo="payments">50 payments, 2 to 6 seconds each</button>
+    <button type="button" data-demo="urgent">1 urgent payment</button>
+    <button type="button" data-demo="flaky">Email that fails twice, then works</button>
+    <button type="button" data-demo="broken">Payment that can never work</button>
+    <button type="button" data-demo="later">Payment in 30 seconds</button>
+  </div>
+  <p id="message" role="status"></p>
+</section>
+
+<section aria-labelledby="jobs-title">
+  <h2 id="jobs-title">Jobs</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+  <div class="table">
+    <table>
+      <thead><tr><th>Job</th><th>Type</th><th>Status</th><th>Priority</th><th>Tries</th><th>Last error</th><th><span class="sr">Action</span></th></tr></thead>
+      <tbody id="jobs"></tbody>
+    </table>
+  </div>
+  <p id="empty" class="hint" hidden>No jobs here.</p>
+  <button type="button" id="more" hidden>Show older jobs</button>
+</section>
+
+<dialog id="details" aria-labelledby="details-title">
+  <h2 id="details-title"></h2>
+  <pre id="details-payload"></pre>
+  <ol id="history"></ol>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

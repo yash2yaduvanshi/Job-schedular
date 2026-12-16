@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: job-scheduler
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jobs}
+    username: ${DB_USER:jobs}
+    password: ${DB_PASSWORD:}   # set this in the environment, never in this file
+    hikari:
+      maximum-pool-size: 15
+  task:
+    scheduling:
+      pool:
+        size: 2   # heartbeat and lease recovery must not wait for each other
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+scheduler:
+  threads: 10           # jobs this copy runs at the same time
+  poll-interval: 500ms  # how often to look for work when there was none
+  lease: 15s            # a copy that is silent for this long loses its jobs
+  retry-base: 2s        # wait after the first failure, doubled each time
+  retry-cap: 5m         # longest wait between tries
+  shutdown-grace: 20s   # how long running jobs get to finish when the app stops
